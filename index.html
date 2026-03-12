@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyriChain - Zero Gas Fee Blockchain for Syria | Syri Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #007A3D;
+            --red: #CE1126;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gold: #D4AF37;
+            --dark-bg: #0a0a0f;
+            --card-bg: #12121a;
+            --border: #1e1e2e;
+            --text-muted: #8888aa;
+            --glow-green: rgba(0, 122, 61, 0.4);
+            --glow-red: rgba(206, 17, 38, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .arabic {
+            font-family: 'Noto Kufi Arabic', sans-serif;
+        }
+
+        /* Animated background */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(0,122,61,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,122,61,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .glow-orb.green {
+            width: 500px; height: 500px;
+            background: var(--green);
+            top: -100px; left: -100px;
+        }
+
+        .glow-orb.red {
+            width: 400px; height: 400px;
+            background: var(--red);
+            bottom: -100px; right: -100px;
+            animation-delay: -7s;
+        }
+
+        .glow-orb.gold {
+            width: 300px; height: 300px;
+            background: var(--gold);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.05;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), #00a050);
+            color: var(--white);
+            box-shadow: 0 4px 20px var(--glow-green);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--glow-green);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--green);
+            background: rgba(0, 122, 61, 0.1);
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 14px;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: rgba(0, 122, 61, 0.08);
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .badge .dot {
+            width: 8px; height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 1rem;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero .subtitle-ar {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+            direction: rtl;
+            animation: fadeInUp 0.8s ease 0.25s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 3rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+
+        /* Section */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--green);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 40px rgba(0, 122, 61, 0.1);
+        }
+
+        .card-icon {
+            width: 50px; height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-icon.green { background: rgba(0, 122, 61, 0.15); }
+        .card-icon.red { background: rgba(206, 17, 38, 0.15); }
+        .card-icon.gold { background: rgba(212, 175, 55, 0.15); }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Problem section */
+        .problem-section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, rgba(206, 17, 38, 0.05), rgba(206, 17, 38, 0.02));
+            border: 1px solid rgba(206, 17, 38, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--red);
+        }
+
+        .problem-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, rgba(0, 122, 61, 0.05), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(0, 122, 61, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--green);
+        }
+
+        .solution-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* How it works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.25rem;
+        }
+
+        .step h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Comparison table */
+        .comparison {
+            max-width: 800px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        .comparison table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison th, .comparison td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison th {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .comparison td {
+            font-size: 0.95rem;
+        }
+
+        .comparison tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison .highlight-row td {
+            background: rgba(0, 122, 61, 0.08);
+            font-weight: 600;
+        }
+
+        .comparison .highlight-row td:first-child {
+            border-radius: 10px 0 0 10px;
+            color: var(--green);
+        }
+
+        .comparison .highlight-row td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .check { color: var(--green); }
+        .cross { color: var(--red); }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .cta-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 122, 61, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(0, 122, 61, 0.2);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 480px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--dark-bg);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .email-form input:focus {
+            border-color: var(--green);
+        }
+
+        .email-form input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand span {
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--white); }
+
+        /* Flag stripe accent */
+        .flag-stripe {
+            height: 3px;
+            background: linear-gradient(90deg, var(--green) 0%, var(--green) 33%, var(--white) 33%, var(--white) 50%, var(--red) 50%, var(--red) 67%, var(--black) 67%, var(--black) 100%);
+            width: 80px;
+            border-radius: 2px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 0.75rem 1rem; }
+            .nav-links { display: none; }
+            .stats-bar { gap: 2rem; }
+            .stat-value { font-size: 2rem; }
+            .problem-card, .solution-card { padding: 2rem; }
+            .cta-box { padding: 2.5rem 1.5rem; }
+        }
+
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Chain animation */
+        .chain-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            margin: 3rem 0;
+            overflow: hidden;
+        }
+
+        .block {
+            width: 60px; height: 60px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--green);
+            animation: blockPulse 3s ease-in-out infinite;
+        }
+
+        .block:nth-child(2) { animation-delay: 0.3s; }
+        .block:nth-child(3) { animation-delay: 0.6s; }
+        .block:nth-child(4) { animation-delay: 0.9s; }
+        .block:nth-child(5) { animation-delay: 1.2s; }
+
+        .chain-link {
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--green), var(--gold));
+        }
+
+        @keyframes blockPulse {
+            0%, 100% { border-color: var(--border); }
+            50% { border-color: var(--green); box-shadow: 0 0 20px var(--glow-green); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glow-orb green"></div>
+    <div class="glow-orb red"></div>
+    <div class="glow-orb gold"></div>
+
+    <!-- Nav -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <span>SyriChain</span>
+        </div>
+        <div class="nav-links">
+            <a href="#problem">Why</a>
+            <a href="#features">Features</a>
+            <a href="#tech">Technology</a>
+            <a href="#how">How It Works</a>
+            <a href="#compare">Compare</a>
+            <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="badge">
+            <span class="dot"></span>
+            Launching Q3 2026 &mdash; By Syri Labs
+        </div>
+        <h1>
+            Send Money to Syria.<br>
+            <span class="highlight">Zero Fees. Zero Gas.</span>
+        </h1>
+        <p class="subtitle">
+            SyriChain is a Substrate-based, EVM-compatible Layer 1 blockchain with zero gas fees &mdash; forked from the Oslo Network and purpose-built for the Syrian diaspora to send money home instantly, freely, and without middlemen.
+        </p>
+        <p class="subtitle-ar arabic">
+            سلسلة كتل مبنية على شبكة أوسلو ومتوافقة مع إيثيريوم. أرسل المال إلى سوريا مجاناً، بدون رسوم، وبدون وسطاء.
+        </p>
+        <div class="hero-buttons">
+            <a href="#waitlist" class="btn btn-primary btn-large">Join the Waitlist</a>
+            <a href="#problem" class="btn btn-outline btn-large">Learn More</a>
+        </div>
+
+        <div class="chain-visual">
+            <div class="block">BLK</div>
+            <div class="chain-link"></div>
+            <div class="block">BLK</div>
+            <div class="chain-link"></div>
+            <div class="block">BLK</div>
+            <div class="chain-link"></div>
+            <div class="block">BLK</div>
+            <div class="chain-link"></div>
+            <div class="block">BLK</div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-value">$0</div>
+            <div class="stat-label">Transaction Fees</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">30s</div>
+            <div class="stat-label">Block Time</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Of Your Money Arrives</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">EVM</div>
+            <div class="stat-label">Compatible</div>
+        </div>
+    </div>
+
+    <!-- Problem / Solution -->
+    <section id="problem">
+        <div class="section-header">
+            <div class="flag-stripe"></div>
+            <h2>The Problem</h2>
+        </div>
+        <div class="problem-section">
+            <div class="problem-card fade-in">
+                <h3>Hawala Networks Are Being Shut Down</h3>
+                <p>
+                    For decades, Syrians relied on hawala &mdash; informal money transfer networks &mdash; to send remittances home. In 2025-2026, Syria's new government cracked down on unofficial exchange services, arresting operators and suspending hawala companies to force remittances through official channels offering unfavorable rates. The January 2026 currency transition further disrupted transfers, leaving families waiting hours &mdash; or days &mdash; for money to arrive.
+                </p>
+            </div>
+            <div class="solution-card fade-in">
+                <h3>SyriChain: Built for This Moment</h3>
+                <p>
+                    While banks rebuild and hawala networks vanish, SyriChain &mdash; a fork of the battle-tested Oslo Network &mdash; gives Syrians a decentralized, censorship-resistant way to move money. Built on Substrate with full EVM compatibility, SyriChain strips out transaction fees at the protocol level. No gas. No middlemen. No dependency on infrastructure that can be shut down overnight. Just peer-to-peer value transfer on a chain purpose-built for the Syrian people.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <div class="section-header">
+            <div class="flag-stripe"></div>
+            <h2>Why SyriChain</h2>
+            <p>Purpose-built for real people sending real money, not speculation.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card fade-in">
+                <div class="card-icon green">&#9889;</div>
+                <h3>Truly Zero Gas Fees</h3>
+                <p>Not "low" fees. Not "subsidized" fees. Zero. Built on the Oslo Network's Substrate framework with a fee-free transfer pallet. Every SYC you send is every SYC that arrives.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon red">&#127758;</div>
+                <h3>Diaspora-First Design</h3>
+                <p>Optimized for the Syrian diaspora across 130+ countries. Send from Berlin, Miami, Istanbul, or Beirut &mdash; your family in Damascus, Aleppo, or Homs receives it instantly.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon gold">&#128274;</div>
+                <h3>Decentralized & Unstoppable</h3>
+                <p>Powered by Aura block production and GRANDPA finality from the Oslo Network. A distributed validator set ensures no single entity can freeze, censor, or shut down your transfers.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon green">&#128241;</div>
+                <h3>Mobile-First Wallet</h3>
+                <p>A simple, beautiful wallet app designed for people who have never used crypto. Available in Arabic and English. Works on any smartphone.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon red">&#128176;</div>
+                <h3>USD-Pegged Stablecoin (SYC-USD)</h3>
+                <p>Don't worry about volatility. Send and receive in SYC-USD, a dollar-pegged stablecoin native to SyriChain. Your family receives stable value, not speculation.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon gold">&#129309;</div>
+                <h3>Local Cash-Out Network</h3>
+                <p>We're building a network of verified local agents in Syrian cities so your family can convert SYC-USD to cash. The digital hawala, rebuilt on-chain.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology -->
+    <section id="tech">
+        <div class="section-header">
+            <div class="flag-stripe"></div>
+            <h2>Powered by <span style="background: linear-gradient(135deg, var(--green), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Oslo Network</span></h2>
+            <p>Enterprise-grade blockchain infrastructure, repurposed for the people.</p>
+        </div>
+        <div class="cards-grid" style="max-width: 900px;">
+            <div class="card fade-in">
+                <div class="card-icon green">&#9939;</div>
+                <h3>Substrate Framework</h3>
+                <p>Built on the Polkadot SDK's Substrate framework &mdash; the same modular architecture powering dozens of production blockchains. 23 FRAME pallets compose SyriChain's runtime with a custom zero-fee transfer module.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon gold">&#9881;</div>
+                <h3>Full EVM Compatibility</h3>
+                <p>Deploy Solidity smart contracts with standard Web3, Ethers.js, Hardhat, and Truffle tooling via the Frontier EVM layer. Developers can build dApps on SyriChain using tools they already know.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon red">&#128737;</div>
+                <h3>Aura + GRANDPA Consensus</h3>
+                <p>Aura provides fast, deterministic block production while GRANDPA delivers provable Byzantine finality. Blocks finalize in seconds, not minutes &mdash; so your transfer settles before you put your phone down.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon green">&#128200;</div>
+                <h3>On-Chain Governance</h3>
+                <p>Democracy, council, and treasury pallets give the Syrian community direct control over network upgrades, fee policies, and treasury spending. This chain belongs to its users.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+        <div class="section-header">
+            <div class="flag-stripe"></div>
+            <h2>How It Works</h2>
+            <p>Three steps. No crypto experience needed.</p>
+        </div>
+        <div class="steps">
+            <div class="step fade-in">
+                <div class="step-number">1</div>
+                <h3>Load Your Wallet</h3>
+                <p>Download the SyriChain wallet app and load SYC-USD using a bank transfer, card, or existing crypto.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">2</div>
+                <h3>Send to Anyone</h3>
+                <p>Enter your recipient's phone number or wallet address. Hit send. No gas fees. No hidden charges. Done.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">3</div>
+                <h3>They Cash Out</h3>
+                <p>Your family receives SYC-USD instantly and can cash out through a local agent, spend directly, or hold in their wallet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison -->
+    <section id="compare">
+        <div class="section-header">
+            <div class="flag-stripe"></div>
+            <h2>SyriChain vs. Alternatives</h2>
+        </div>
+        <div class="comparison fade-in">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Fees</th>
+                        <th>Speed</th>
+                        <th>Available Now</th>
+                        <th>Censorship Resistant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hawala Networks</td>
+                        <td>3-8%</td>
+                        <td>Hours - Days</td>
+                        <td class="cross">Being shut down</td>
+                        <td class="cross">No</td>
+                    </tr>
+                    <tr>
+                        <td>Western Union / MoneyGram</td>
+                        <td>5-12%</td>
+                        <td>1-3 Days</td>
+                        <td>Limited</td>
+                        <td class="cross">No</td>
+                    </tr>
+                    <tr>
+                        <td>Bank Wire (SWIFT)</td>
+                        <td>$25-50 flat</td>
+                        <td>3-5 Days</td>
+                        <td>Limited</td>
+                        <td class="cross">No</td>
+                    </tr>
+                    <tr>
+                        <td>USDT on Ethereum</td>
+                        <td>$2-50 gas</td>
+                        <td>Minutes</td>
+                        <td class="check">Yes</td>
+                        <td class="check">Yes</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>SyriChain</td>
+                        <td>$0</td>
+                        <td>~30 Seconds</td>
+                        <td>Q3 2026</td>
+                        <td class="check">Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="waitlist">
+        <div class="cta-box fade-in">
+            <div class="flag-stripe"></div>
+            <h2>Be First on SyriChain</h2>
+            <p>Join the waitlist and be among the first to send money home &mdash; for free.</p>
+            <form class="email-form" onsubmit="handleSubmit(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary btn-large">Join Waitlist</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.8rem;" id="form-msg"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">
+            <span>Syri Labs</span>
+        </div>
+        <div class="footer-links">
+            <a href="#">Twitter / X</a>
+            <a href="#">Telegram</a>
+            <a href="#">Discord</a>
+            <a href="#">Whitepaper</a>
+        </div>
+        <p>&copy; 2026 Syri Labs, Miami FL. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem; color: #555;">SyriChain is a fork of the Oslo Network, built on the Polkadot SDK. Under active development. SYC tokens have not been issued. This is not financial advice.</p>
+    </footer>
+
+    <script>
+        // Scroll fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Waitlist form
+        function handleSubmit(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const msg = document.getElementById('form-msg');
+            msg.textContent = `${input.value} added to the waitlist. We'll be in touch!`;
+            msg.style.color = '#007A3D';
+            input.value = '';
+        }
+    </script>
+</body>
+</html>
